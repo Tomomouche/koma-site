@@ -10,98 +10,74 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-root="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="notice">Student project (M2 Inalco) – KOMA is a fictional brand. Nothing is for sale.</div>
-
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="KOMA home">KOMA<span>.</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#bestsellers">Inserts</a>
-      <a href="#gifts">Gift ideas</a>
-      <a href="#how">How it works</a>
-    </nav>
+    <nav class="nav" aria-label="Main"><a href="shop.html">Inserts</a><a href="index.html#gifts">Gift ideas</a><a href="reviews.html">Reviews</a><a href="index.html#how">How it works</a></nav>
     <a class="cart" href="#" aria-label="Cart"><span aria-hidden="true">Cart</span> (<span data-cart-count>0</span>)</a>
   </div>
 </header>
-
 <main id="main">
-  <!-- 1. Value proposition + one primary CTA -->
   <section class="hero">
     <div class="wrap">
       <div>
         <p class="eyebrow">Wooden inserts · made in France</p>
         <h1>Your game, ready to play in minutes.</h1>
         <p class="sub">Wooden inserts made to fit one specific board game and its expansions. Every component has its place, the trays go straight on the table. Designed and laser-cut in France.</p>
-        <form class="finder" id="finder" role="search">
-          <label for="game">Find the insert for your game</label>
-          <div class="finder-row">
-            <input id="game" name="game" type="text" list="games" placeholder="e.g. Wingspan, Splendor…" autocomplete="off">
-            <datalist id="games">
-              <option value="Wingspan"><option value="Splendor"><option value="Terraforming Mars"><option value="Ticket to Ride"><option value="Cascadia"><option value="Ark Nova"><option value="Azul">
-            </datalist>
-            <button class="btn" type="submit">Find my insert</button>
-          </div>
-          <p class="finder-msg" id="finder-msg" aria-live="polite"></p>
-        </form>
+        <form class="finder" id="finder" role="search" autocomplete="off">
+  <label for="game">Find the insert for your game</label>
+  <div class="finder-row">
+    <div class="finder-field">
+      <input id="game" name="game" type="text" placeholder="e.g. Wingspan, Catan, Aventuriers du Rail…" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+    </div>
+    <button class="btn" type="submit">Find my insert</button>
+  </div>
+  <p class="finder-msg" id="finder-msg" aria-live="polite"></p>
+</form>
+        <p class="popular">Popular: <a href="inserts/wingspan.html">Wingspan</a> · <a href="inserts/splendor.html">Splendor</a> · <a href="inserts/terraforming-mars.html">Terraforming Mars</a> · <a href="inserts/ticket-to-ride-europe.html">Ticket to Ride: Europe</a> · <a href="inserts/cascadia.html">Cascadia</a></p>
       </div>
-      <div><svg xmlns="http://www.w3.org/2000/svg" aria-label="Illustration of an open game box with a wooden KOMA insert: two card wells, token trays with one tray lifted out, a space for boards and player mats, and the KOMA logo engraved on the side" viewBox="90 60 580 500" width="580" height="500" style="width:100%;height:auto" role="img"><polygon points="380.0,226.0 622.5,366.0 380.0,506.0 137.5,366.0" fill="#7A4E2D"/><polygon points="380.0,200.0 622.5,340.0 622.5,366.0 380.0,226.0" fill="#C79E6B"/><polygon points="380.0,200.0 137.5,340.0 137.5,366.0 380.0,226.0" fill="#B5895A"/><g transform="translate(380,210.0) matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="20" y="20" width="118" height="98" rx="4" fill="#F6F1E7" stroke="#C9B79A" stroke-width="2"/><rect x="152" y="20" width="133" height="98" rx="4" fill="#DCE6D8" stroke="#AFC2A8" stroke-width="2"/></g><polygon points="499.5,269.0 402.5,325.0 402.5,351.0 499.5,295.0" fill="#A97C4F"/><polygon points="277.8,259.0 520.3,399.0 520.3,425.0 277.8,285.0" fill="#B88A5C"/><g transform="translate(380,212.0) matrix(0.866,0.5,-0.866,0.5,0,0)"><circle cx="35" cy="150" r="11" fill="#E39A5B"/><circle cx="62" cy="145" r="11" fill="#E39A5B"/><circle cx="48" cy="178" r="11" fill="#A8521E"/><circle cx="76" cy="182" r="11" fill="#E39A5B"/><rect x="215" y="140" width="18" height="18" fill="#1E2621"/><rect x="248" y="150" width="18" height="18" fill="#1E2621"/><rect x="225" y="174" width="18" height="18" fill="#A8521E"/><rect x="260" y="180" width="18" height="18" fill="#1E2621"/></g><polygon points="358.4,305.5 294.3,342.5 294.3,368.5 358.4,331.5" fill="#A97C4F"/><polygon points="444.9,355.5 380.9,392.5 380.9,418.5 444.9,381.5" fill="#A97C4F"/><polygon points="208.5,299.0 451.0,439.0 451.0,465.0 208.5,325.0" fill="#B88A5C"/><g transform="translate(380,211.0) matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="22" y="218" width="256" height="62" rx="4" fill="#EDE3D1" stroke="#C9B79A" stroke-width="2"/><rect x="36" y="228" width="105" height="42" rx="3" fill="#F6F1E7" stroke="#C9B79A" stroke-width="2"/><rect x="158" y="228" width="105" height="42" rx="3" fill="#F6F1E7" stroke="#C9B79A" stroke-width="2"/></g><g transform="translate(380,190.0) matrix(0.866,0.5,-0.866,0.5,0,0)" fill="#E7CFA6"><rect x="142" y="10" width="6" height="118"/><rect x="10" y="122" width="280" height="6"/><rect x="97" y="128" width="6" height="80"/><rect x="197" y="128" width="6" height="80"/><rect x="10" y="202" width="280" height="6"/><path d="M0 0H300V300H0Z M10 10V290H290V10Z" fill="#D9B98C" fill-rule="evenodd"/></g><polygon points="120.2,340.0 380.0,490.0 380.0,554.0 120.2,404.0" fill="#C79E6B"/><polygon points="639.8,340.0 380.0,490.0 380.0,554.0 639.8,404.0" fill="#B5895A"/><text transform="matrix(0.866,0.5,0,1,154.8,402.0)" font-family="Space Grotesk, Arial" font-weight="700" font-size="28" fill="#8A5A35">KOMA</text><line x1="368.7" y1="212.5" x2="368.7" y2="353.5" stroke="#1E2621" stroke-width="3" stroke-dasharray="8 8"/><polygon points="358.7,351.5 378.7,351.5 368.7,367.5" fill="#1E2621"/><g transform="translate(380,25.0) matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="103" y="128" width="100" height="77" rx="4" fill="#A97C4F"/></g><g transform="translate(380,15.0) matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="103" y="128" width="100" height="77" rx="4" fill="#E7CFA6"/><rect x="110" y="135" width="86" height="63" rx="3" fill="#9A6A42"/><circle cx="130" cy="155" r="10" fill="#E39A5B"/><circle cx="155" cy="150" r="10" fill="#E39A5B"/><circle cx="178" cy="160" r="10" fill="#A8521E"/><circle cx="140" cy="180" r="10" fill="#E39A5B"/><circle cx="168" cy="183" r="10" fill="#1E2621"/></g></svg></div>
+      <div class="hero-img"><img src="assets/img/wingspan.svg" alt="KOMA wooden insert for Wingspan, with a token tray lifted out" width="620" height="560"></div>
     </div>
   </section>
 
-  <!-- 2. Trust bar -->
   <section class="trust" aria-label="Why trust KOMA">
-    <div class="wrap">
-      <ul>
-        <li>Designed &amp; cut in France</li>
-        <li>Glue-free assembly</li>
-        <li>Free delivery from €60</li>
-        <li>30-day returns</li>
-      </ul>
-    </div>
+    <div class="wrap"><ul><li>Designed &amp; cut in France</li><li>Glue-free assembly</li><li>Free delivery from €60</li><li>30-day returns</li></ul></div>
   </section>
 
-  <!-- 3. Best sellers: only three choices (Hick's law) -->
   <section class="section" id="bestsellers">
     <div class="wrap">
       <p class="eyebrow">Best sellers</p>
       <h2>Start with the game you play most</h2>
-      <div class="grid-3">
-        <a class="card product-card" href="wingspan.html">
-          <div class="thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" style="width:70%;height:auto" role="img" aria-label="Top view of the Wingspan insert layout"><rect x="10" y="5" width="180" height="140" rx="8" fill="#D9B98C"/><rect x="18" y="13" width="164" height="124" rx="5" fill="#7A4E2D"/><rect x="22" y="17" width="76" height="56" rx="4" fill="#F6F1E7"/><rect x="102" y="17" width="76" height="56" rx="4" fill="#DCE6D8"/><rect x="22" y="77" width="48" height="56" rx="4" fill="#E7CFA6"/><rect x="74" y="77" width="52" height="56" rx="4" fill="#E7CFA6"/><rect x="130" y="77" width="48" height="56" rx="4" fill="#E7CFA6"/></svg></div>
-          <h3>Wingspan + expansions</h3>
-          <p class="meta">Base game, European &amp; Oceania</p>
-          <p class="price">€34</p>
-        </a>
-        <a class="card product-card" href="#finder">
-          <div class="thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" style="width:70%;height:auto" role="img" aria-label="Top view of the Splendor insert layout"><rect x="10" y="5" width="180" height="140" rx="8" fill="#D9B98C"/><rect x="18" y="13" width="164" height="124" rx="5" fill="#7A4E2D"/><rect x="22" y="17" width="46" height="116" rx="4" fill="#E7CFA6"/><rect x="72" y="17" width="50" height="116" rx="4" fill="#F6F1E7"/><rect x="126" y="17" width="52" height="56" rx="4" fill="#E7CFA6"/><rect x="126" y="77" width="52" height="56" rx="4" fill="#DCE6D8"/></svg></div>
-          <h3>Splendor <span class="tag-soon">demo: no page</span></h3>
-          <p class="meta">Base game + Cities of Splendor</p>
-          <p class="price">€22</p>
-        </a>
-        <a class="card product-card" href="#finder">
-          <div class="thumb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" style="width:70%;height:auto" role="img" aria-label="Top view of the Terraforming Mars insert layout"><rect x="10" y="5" width="180" height="140" rx="8" fill="#D9B98C"/><rect x="18" y="13" width="164" height="124" rx="5" fill="#7A4E2D"/><rect x="22" y="17" width="156" height="40" rx="4" fill="#F6F1E7"/><rect x="22" y="61" width="50" height="72" rx="4" fill="#E7CFA6"/><rect x="76" y="61" width="50" height="72" rx="4" fill="#E7CFA6"/><rect x="130" y="61" width="48" height="34" rx="4" fill="#DCE6D8"/><rect x="130" y="99" width="48" height="34" rx="4" fill="#DCE6D8"/></svg></div>
-          <h3>Terraforming Mars <span class="tag-soon">demo: no page</span></h3>
-          <p class="meta">Base game + expansions</p>
-          <p class="price">€49</p>
-        </a>
-      </div>
+      <div class="grid-3"><a class="card product-card" href="inserts/wingspan.html" data-tier="standard" data-name="wingspan wingspan wing span">
+  <div class="thumb"><img src="assets/img/wingspan.svg" alt="KOMA insert for Wingspan" loading="lazy" width="320" height="300"></div>
+  <h3>Wingspan</h3>
+  <p class="meta">European expansion + more</p>
+  <p class="price">€34 <span class="rating-mini"><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span> <span class="muted">sample</span></span></p>
+</a><a class="card product-card" href="inserts/splendor.html" data-tier="small" data-name="splendor splendor splendour">
+  <div class="thumb"><img src="assets/img/splendor.svg" alt="KOMA insert for Splendor" loading="lazy" width="320" height="300"></div>
+  <h3>Splendor</h3>
+  <p class="meta">Cities of Splendor expansion + more</p>
+  <p class="price">€22 <span class="rating-mini"><span class="stars" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></span> <span class="muted">sample</span></span></p>
+</a><a class="card product-card" href="inserts/terraforming-mars.html" data-tier="big" data-name="terraforming mars terraforming mars terraforming tm">
+  <div class="thumb"><img src="assets/img/terraforming-mars.svg" alt="KOMA insert for Terraforming Mars" loading="lazy" width="320" height="300"></div>
+  <h3>Terraforming Mars</h3>
+  <p class="meta">Prelude + more</p>
+  <p class="price">€49 <span class="rating-mini"><span class="stars" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></span> <span class="muted">sample</span></span></p>
+</a></div>
+      <p style="margin-top:24px"><a class="btn ghost" href="shop.html">See all 12 inserts</a></p>
     </div>
   </section>
 
-  <!-- 4. Before / after (UGC campaign) -->
   <section class="section dark">
     <div class="wrap split">
-      <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" style="width:100%;height:auto" role="img" aria-label="Before and after: a messy game box next to an organised KOMA insert">
-<rect x="4" y="4" width="252" height="252" rx="10" fill="none" stroke="#A9A89B" stroke-width="3"/>
-<g fill="#A9A89B"><rect x="30" y="40" width="70" height="40" rx="4" transform="rotate(-18 65 60)"/><rect x="120" y="70" width="90" height="50" rx="4" transform="rotate(12 165 95)"/><circle cx="60" cy="160" r="16"/><circle cx="200" cy="190" r="12"/><rect x="80" y="180" width="60" height="40" rx="4" transform="rotate(25 110 200)"/><circle cx="150" cy="140" r="10"/></g>
-<rect x="304" y="4" width="252" height="252" rx="10" fill="none" stroke="#E39A5B" stroke-width="3"/>
-<g fill="none" stroke="#E39A5B" stroke-width="3"><rect x="324" y="24" width="102" height="90" rx="6"/><rect x="434" y="24" width="102" height="90" rx="6"/><rect x="324" y="124" width="212" height="112" rx="6"/></g>
-<g fill="#E39A5B"><circle cx="360" cy="70" r="12"/><circle cx="390" cy="70" r="12"/><rect x="450" y="44" width="70" height="50" rx="4"/></g>
-<text x="130" y="292" text-anchor="middle" fill="#D6D2C6" font-family="DM Sans, Arial" font-size="22">Before</text>
-<text x="430" y="292" text-anchor="middle" fill="#E39A5B" font-family="DM Sans, Arial" font-size="22">After</text>
-</svg></div>
+      <figure class="ba">
+  <svg id="ba-home" class="ba-anim" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 370" width="380" height="370" role="img" aria-label="Animation: scattered game pieces move into the compartments of a KOMA insert"><style>#ba-home .pc{transform-box:fill-box;transform-origin:center;animation:ba-home-go 7s ease-in-out infinite}#ba-home .walls{animation:ba-home-walls 7s ease-in-out infinite}#ba-home .lab-b{opacity:0;animation:ba-home-lb 7s ease-in-out infinite}#ba-home .lab-a{animation:ba-home-la 7s ease-in-out infinite}#ba-home.paused *{animation-play-state:paused!important}@keyframes ba-home-walls{0%,30%{opacity:0}48%,88%{opacity:1}98%,100%{opacity:0}}@keyframes ba-home-lb{0%,25%{opacity:1}35%,92%{opacity:0}100%{opacity:1}}@keyframes ba-home-la{0%,35%{opacity:0}48%,88%{opacity:1}96%,100%{opacity:0}}@media (prefers-reduced-motion: reduce){#ba-home *{animation:none!important}}@keyframes ba-home-p0{0%,18%{transform:translate(-40px,60px) rotate(-24deg)}40%,88%{transform:none}100%{transform:translate(-40px,60px) rotate(-24deg)}}#ba-home .p0{animation-name:ba-home-p0}@keyframes ba-home-p1{0%,18%{transform:translate(60px,120px) rotate(18deg)}41%,88%{transform:none}100%{transform:translate(60px,120px) rotate(18deg)}}#ba-home .p1{animation-name:ba-home-p1}@keyframes ba-home-p2{0%,18%{transform:translate(52px,-82px) rotate(0deg)}42%,88%{transform:none}100%{transform:translate(52px,-82px) rotate(0deg)}}#ba-home .p2{animation-name:ba-home-p2}@keyframes ba-home-p3{0%,18%{transform:translate(71px,46px) rotate(0deg)}43%,88%{transform:none}100%{transform:translate(71px,46px) rotate(0deg)}}#ba-home .p3{animation-name:ba-home-p3}@keyframes ba-home-p4{0%,18%{transform:translate(-18px,-102px) rotate(0deg)}44%,88%{transform:none}100%{transform:translate(-18px,-102px) rotate(0deg)}}#ba-home .p4{animation-name:ba-home-p4}@keyframes ba-home-p5{0%,18%{transform:translate(180px,17px) rotate(0deg)}45%,88%{transform:none}100%{transform:translate(180px,17px) rotate(0deg)}}#ba-home .p5{animation-name:ba-home-p5}@keyframes ba-home-p6{0%,18%{transform:translate(-6px,-27px) rotate(0deg)}40%,88%{transform:none}100%{transform:translate(-6px,-27px) rotate(0deg)}}#ba-home .p6{animation-name:ba-home-p6}@keyframes ba-home-p7{0%,18%{transform:translate(119px,-106px) rotate(0deg)}41%,88%{transform:none}100%{transform:translate(119px,-106px) rotate(0deg)}}#ba-home .p7{animation-name:ba-home-p7}@keyframes ba-home-p8{0%,18%{transform:translate(139px,-76px) rotate(-36deg)}42%,88%{transform:none}100%{transform:translate(139px,-76px) rotate(-36deg)}}#ba-home .p8{animation-name:ba-home-p8}@keyframes ba-home-p9{0%,18%{transform:translate(-76px,-19px) rotate(13deg)}43%,88%{transform:none}100%{transform:translate(-76px,-19px) rotate(13deg)}}#ba-home .p9{animation-name:ba-home-p9}@keyframes ba-home-p10{0%,18%{transform:translate(-85px,-69px) rotate(-29deg)}44%,88%{transform:none}100%{transform:translate(-85px,-69px) rotate(-29deg)}}#ba-home .p10{animation-name:ba-home-p10}@keyframes ba-home-p11{0%,18%{transform:translate(97px,-115px) rotate(32deg)}45%,88%{transform:none}100%{transform:translate(97px,-115px) rotate(32deg)}}#ba-home .p11{animation-name:ba-home-p11}@keyframes ba-home-p12{0%,18%{transform:translate(-57px,-73px) rotate(40deg)}40%,88%{transform:none}100%{transform:translate(-57px,-73px) rotate(40deg)}}#ba-home .p12{animation-name:ba-home-p12}@keyframes ba-home-p13{0%,18%{transform:translate(-89px,17px) rotate(34deg)}41%,88%{transform:none}100%{transform:translate(-89px,17px) rotate(34deg)}}#ba-home .p13{animation-name:ba-home-p13}@keyframes ba-home-p14{0%,18%{transform:translate(-47px,-108px) rotate(-32deg)}42%,88%{transform:none}100%{transform:translate(-47px,-108px) rotate(-32deg)}}#ba-home .p14{animation-name:ba-home-p14}@keyframes ba-home-p15{0%,18%{transform:translate(-227px,22px) rotate(49deg)}43%,88%{transform:none}100%{transform:translate(-227px,22px) rotate(49deg)}}#ba-home .p15{animation-name:ba-home-p15}@keyframes ba-home-p16{0%,18%{transform:translate(-182px,-46px) rotate(-7deg)}44%,88%{transform:none}100%{transform:translate(-182px,-46px) rotate(-7deg)}}#ba-home .p16{animation-name:ba-home-p16}@keyframes ba-home-p17{0%,18%{transform:translate(-177px,18px) rotate(-45deg)}45%,88%{transform:none}100%{transform:translate(-177px,18px) rotate(-45deg)}}#ba-home .p17{animation-name:ba-home-p17}@keyframes ba-home-p18{0%,18%{transform:translate(-93px,23px) rotate(44deg)}40%,88%{transform:none}100%{transform:translate(-93px,23px) rotate(44deg)}}#ba-home .p18{animation-name:ba-home-p18}@keyframes ba-home-p19{0%,18%{transform:translate(-158px,-94px) rotate(14deg)}41%,88%{transform:none}100%{transform:translate(-158px,-94px) rotate(14deg)}}#ba-home .p19{animation-name:ba-home-p19}@keyframes ba-home-p20{0%,18%{transform:translate(10px,-150px) rotate(9deg)}42%,88%{transform:none}100%{transform:translate(10px,-150px) rotate(9deg)}}#ba-home .p20{animation-name:ba-home-p20}</style><rect x="16" y="16" width="348" height="306" rx="12" fill="#2A332D" stroke="#A9A89B" stroke-width="3"/><g class="walls"><rect x="30" y="30" width="160" height="110" rx="6" fill="none" stroke="#E39A5B" stroke-width="5"/><rect x="200" y="30" width="150" height="110" rx="6" fill="none" stroke="#E39A5B" stroke-width="5"/><rect x="30" y="150" width="100" height="70" rx="6" fill="none" stroke="#E39A5B" stroke-width="5"/><rect x="140" y="150" width="100" height="70" rx="6" fill="none" stroke="#E39A5B" stroke-width="5"/><rect x="250" y="150" width="100" height="70" rx="6" fill="none" stroke="#E39A5B" stroke-width="5"/><rect x="30" y="230" width="320" height="80" rx="6" fill="none" stroke="#E39A5B" stroke-width="5"/></g><rect class="pc p0" x="42" y="42" width="136" height="86" rx="6" fill="#F6F1E7"/><rect class="pc p1" x="212" y="42" width="126" height="86" rx="6" fill="#DCE6D8"/><circle class="pc p2" cx="50" cy="172" r="10" fill="#E39A5B"/><circle class="pc p3" cx="78" cy="172" r="10" fill="#A8521E"/><circle class="pc p4" cx="106" cy="172" r="10" fill="#E39A5B"/><circle class="pc p5" cx="50" cy="198" r="10" fill="#A8521E"/><circle class="pc p6" cx="78" cy="198" r="10" fill="#E39A5B"/><circle class="pc p7" cx="106" cy="198" r="10" fill="#A8521E"/><rect class="pc p8" x="152" y="157" width="16" height="16" fill="#AFC6D9"/><rect class="pc p9" x="178" y="157" width="16" height="16" fill="#F6F1E7"/><rect class="pc p10" x="204" y="157" width="16" height="16" fill="#AFC6D9"/><rect class="pc p11" x="152" y="183" width="16" height="16" fill="#F6F1E7"/><rect class="pc p12" x="178" y="183" width="16" height="16" fill="#AFC6D9"/><rect class="pc p13" x="204" y="183" width="16" height="16" fill="#F6F1E7"/><rect class="pc p14" x="261" y="157" width="18" height="18" rx="3" fill="#0F1411"/><rect class="pc p15" x="291" y="157" width="18" height="18" rx="3" fill="#E8C56B"/><rect class="pc p16" x="321" y="157" width="18" height="18" rx="3" fill="#0F1411"/><rect class="pc p17" x="261" y="187" width="18" height="18" rx="3" fill="#E8C56B"/><rect class="pc p18" x="291" y="187" width="18" height="18" rx="3" fill="#0F1411"/><rect class="pc p19" x="321" y="187" width="18" height="18" rx="3" fill="#E8C56B"/><rect class="pc p20" x="42" y="242" width="296" height="56" rx="6" fill="#EDE3D1"/><text class="lab-b" x="190" y="356" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="22" fill="#F6F1E7">Before: zip bags and chaos</text><text class="lab-a" x="190" y="356" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="22" fill="#E39A5B">After: everything in its place</text></svg>
+  <button class="btn light ba-toggle" type="button" data-anim="ba-home" aria-pressed="false">Pause animation</button>
+</figure>
       <div>
         <p class="eyebrow">#AvantAprèsKOMA</p>
         <h2>Your game deserves better than zip bags.</h2>
@@ -111,7 +87,6 @@
     </div>
   </section>
 
-  <!-- 5. How it works -->
   <section class="section" id="how">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
@@ -124,8 +99,32 @@
     </div>
   </section>
 
-  <!-- 6. Gifts (persona Camille) -->
-  <section class="section birch" id="gifts">
+  <section class="section birch">
+    <div class="wrap">
+      <p class="eyebrow">Reviews</p>
+      <h2>What players say</h2>
+      <p class="sample-note"><b>About these reviews:</b> KOMA is a fictional brand created for a student project. These are sample reviews written by the project team to show how reviews would appear on the site. They are not from real customers.</p>
+      <div class="grid-3"><article class="card review" data-game="wingspan">
+  <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span><span class="sample-tag">Sample review</span></div>
+  <h3>Set-up in two minutes</h3>
+  <p>The food trays go straight on the table and the eggs finally stay in one place. Assembly took me about twenty minutes, no glue needed.</p>
+  <p class="review-by">Julien</p><p class="review-game"><a href="inserts/wingspan.html">Wingspan insert</a></p>
+</article><article class="card review" data-game="cascadia">
+  <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span><span class="sample-tag">Sample review</span></div>
+  <h3>Made in France and it shows</h3>
+  <p>Clean cuts, engraved letters on every part, very pleasant to assemble.</p>
+  <p class="review-by">Hugo</p><p class="review-game"><a href="inserts/cascadia.html">Cascadia insert</a></p>
+</article><article class="card review" data-game="ark-nova">
+  <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span><span class="sample-tag">Sample review</span></div>
+  <h3>Finally a box that closes</h3>
+  <p>With Marine Worlds the box was a mess. Now everything fits and the four player trays lift out.</p>
+  <p class="review-by">Thomas</p><p class="review-game"><a href="inserts/ark-nova.html">Ark Nova insert</a></p>
+</article></div>
+      <p style="margin-top:24px"><a class="btn ghost" href="reviews.html">Read all reviews</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts">
     <div class="wrap split">
       <div>
         <p class="eyebrow">Gift ideas</p>
@@ -133,15 +132,14 @@
         <p>Type the game they love, we check the edition with you. Gift wrap on request, a delivery date shown before you pay, and a gift card if you are not sure.</p>
         <a class="btn" href="#finder">Find a gift</a>
       </div>
-      <div class="grid-3" style="grid-template-columns:1fr">
+      <div class="gift-cards">
         <div class="card"><h3>Gift wrap</h3><p style="margin:0">Kraft paper and a handwritten card.</p></div>
         <div class="card"><h3>Gift card</h3><p style="margin:0">From €20, valid one year.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Referral -->
-  <section class="section">
+  <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="referral">
         <div>
@@ -153,7 +151,6 @@
     </div>
   </section>
 
-  <!-- 8. Newsletter with explicit consent -->
   <section class="section birch newsletter" id="newsletter-section">
     <div class="wrap">
       <p class="eyebrow">Newsletter</p>
@@ -168,7 +165,6 @@
     </div>
   </section>
 </main>
-
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
@@ -178,14 +174,14 @@
       </div>
       <div>
         <h3>Shop</h3>
-        <ul><li><a href="wingspan.html">Wingspan insert</a></li><li><a href="#gifts">Gift ideas</a></li><li><a href="#how">How it works</a></li></ul>
+        <ul><li><a href="shop.html">All inserts</a></li><li><a href="index.html#gifts">Gift ideas</a></li><li><a href="reviews.html">Reviews</a></li></ul>
       </div>
       <div>
         <h3>Help</h3>
         <ul><li>Delivery €4.90, free from €60</li><li>30-day returns</li><li>Contact: hello@koma.example</li></ul>
       </div>
     </div>
-    <p class="disclaimer">Student project – M2 Digital Marketing Strategy, Inalco (2026). Justine Descauchereux, Benjamin Chauzet, Daniela Zingaliuc, Tomomi Launois, Ondine Lovichi. KOMA is a fictional brand; no product is sold and no data is collected. Game names are trademarks of their owners; KOMA inserts are presented as compatible accessories, not official products.</p>
+    <p class="disclaimer">Student project – M2 Digital Marketing Strategy, Inalco (2026). Justine Descauchereux, Benjamin Chauzet, Daniela Zingaliuc, Tomomi Launois, Ondine Lovichi. KOMA is a fictional brand; no product is sold and no data is collected. Product images are generated illustrations. Reviews are samples written by the project team. Game names are trademarks of their owners; KOMA inserts are presented as compatible accessories, not official products.</p>
   </div>
 </footer>
 
@@ -199,6 +195,7 @@
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/catalog.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

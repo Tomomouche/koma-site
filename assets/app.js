@@ -1,11 +1,35 @@
 // KOMA demo site – student project. No data is sent anywhere.
 (function () {
+  var ROOT = document.body.getAttribute('data-root') || '';
+  var CATALOG = window.KOMA_CATALOG || [];
+
   function store(key, value) {
     try {
       if (value === undefined) return window.localStorage.getItem(key);
       window.localStorage.setItem(key, value);
     } catch (e) { return null; }
   }
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function match(q) {
+    q = norm(q);
+    if (!q) return [];
+    var scored = [];
+    CATALOG.forEach(function (g) {
+      var names = [g.name].concat(g.aliases).map(norm);
+      var best = 0;
+      names.forEach(function (n) {
+        if (n === q) best = Math.max(best, 3);
+        else if (n.indexOf(q) === 0) best = Math.max(best, 2);
+        else if (n.indexOf(q) !== -1 || (q.length > 3 && q.indexOf(n) !== -1)) best = Math.max(best, 1);
+      });
+      if (best) scored.push({ g: g, s: best });
+    });
+    scored.sort(function (a, b) { return b.s - a.s; });
+    return scored.map(function (x) { return x.g; });
+  }
+  function url(g) { return ROOT + 'inserts/' + g.slug + '.html'; }
 
   // Toast
   var toast = document.querySelector('.toast');
@@ -32,34 +56,154 @@
     });
   });
 
-  // Insert finder
-  var pages = { 'wingspan': 'wingspan.html' };
-  var known = ['splendor', 'terraforming mars', 'ticket to ride', 'les aventuriers du rail', 'cascadia', 'ark nova', 'azul', 'everdell', '7 wonders duel', 'root'];
+  // Insert finder with live suggestions
   var form = document.getElementById('finder');
   if (form) {
     var input = form.querySelector('input');
+    var list = document.getElementById('suggest');
     var msg = document.getElementById('finder-msg');
+    var active = -1;
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+    function render() {
+      var res = match(input.value).slice(0, 5);
+      msg.textContent = '';
+      list.innerHTML = '';
+      if (!input.value.trim()) { close(); return; }
+      if (!res.length) {
+        list.innerHTML = '<li class="suggest-none">No insert for this game yet. <a href="' + ROOT + 'index.html#newsletter-section">Get notified</a></li>';
+      } else {
+        res.forEach(function (g, i) {
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.id = 'opt-' + g.slug;
+          li.innerHTML = '<a href="' + url(g) + '"><img src="' + ROOT + 'assets/img/' + g.slug + '.svg" alt="" width="64" height="58"><span><b></b><small></small></span><em>€' + g.price + '</em></a>';
+          li.querySelector('b').textContent = g.name;
+          li.querySelector('small').textContent = 'Fits ' + g.fits;
+          list.appendChild(li);
+        });
+      }
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    function highlight(i) {
+      var opts = list.querySelectorAll('[role=option]');
+      if (!opts.length) return;
+      active = (i + opts.length) % opts.length;
+      opts.forEach(function (o, k) { o.classList.toggle('active', k === active); o.setAttribute('aria-selected', String(k === active)); });
+      input.setAttribute('aria-activedescendant', opts[active].id);
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { if (input.value.trim()) render(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); highlight(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var q = input.value.trim().toLowerCase();
-      if (!q) { msg.textContent = 'Type the name of your game, for example “Wingspan”.'; input.focus(); return; }
-      var hit = Object.keys(pages).filter(function (k) { return q.indexOf(k) !== -1 || k.indexOf(q) !== -1; })[0];
-      if (hit) { window.location.href = pages[hit]; return; }
-      var soon = known.filter(function (k) { return q.indexOf(k) !== -1 || k.indexOf(q) !== -1; })[0];
-      msg.textContent = soon
-        ? 'Good news: an insert for this game is in our range. Only the Wingspan page is built in this demo.'
-        : 'No insert for this game yet. Leave your email below and we will tell you when it is ready.';
+      var opts = list.querySelectorAll('[role=option] a');
+      if (active >= 0 && opts[active]) { window.location.href = opts[active].getAttribute('href'); return; }
+      var res = match(input.value);
+      if (!input.value.trim()) { msg.textContent = 'Type the name of your game, for example “Wingspan”.'; input.focus(); return; }
+      if (res.length) { window.location.href = url(res[0]); return; }
+      close();
+      msg.textContent = 'No insert for this game yet. Leave your email below and we will tell you when it is ready.';
     });
   }
 
+  // Shop filters
+  var grid = document.getElementById('shop-grid');
+  if (grid) {
+    var search = document.getElementById('shop-search');
+    var chips = document.querySelectorAll('.chip');
+    var tier = 'all';
+    function apply() {
+      var q = norm(search.value), shown = 0;
+      grid.querySelectorAll('.product-card').forEach(function (c) {
+        var ok = (tier === 'all' || c.getAttribute('data-tier') === tier) && (!q || norm(c.getAttribute('data-name')).indexOf(q) !== -1);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      document.getElementById('shop-count').textContent = shown + ' insert' + (shown === 1 ? '' : 's');
+      document.getElementById('shop-empty').hidden = shown > 0;
+    }
+    search.addEventListener('input', apply);
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        tier = ch.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === ch)); });
+        apply();
+      });
+    });
+    apply();
+  }
+
+  // Review filter
+  var rf = document.getElementById('review-filter');
+  if (rf) {
+    rf.addEventListener('change', function () {
+      var v = rf.value, n = 0;
+      document.querySelectorAll('#review-grid .review').forEach(function (r) {
+        var ok = v === 'all' || r.getAttribute('data-game') === v;
+        r.hidden = !ok; if (ok) n++;
+      });
+      document.getElementById('review-count').textContent = n + ' sample review' + (n === 1 ? '' : 's');
+    });
+  }
+
+  // Product tabs
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = box.querySelectorAll('[role=tab]');
+    function open(name, focus) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-tab') === name;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        if (on && focus) t.focus();
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { open(t.getAttribute('data-tab')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          var j = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          open(tabs[j].getAttribute('data-tab'), true);
+        }
+      });
+    });
+    document.querySelectorAll('[data-open-tab]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(a.getAttribute('data-open-tab'));
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+
   // Gallery toggle (product page)
-  var tabs = document.querySelectorAll('[data-view]');
-  tabs.forEach(function (tab) {
+  var views = document.querySelectorAll('[data-view]');
+  views.forEach(function (tab) {
     tab.addEventListener('click', function () {
       var view = tab.getAttribute('data-view');
-      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      views.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
       document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== view; });
     });
+  });
+
+  // Pause / play the before-after animation
+  document.querySelectorAll('[data-anim]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var svg = document.getElementById(b.getAttribute('data-anim'));
+      var paused = svg.classList.toggle('paused');
+      b.setAttribute('aria-pressed', String(paused));
+      b.textContent = paused ? 'Play animation' : 'Pause animation';
+    });
+  });
+
+  // Review form (nothing is saved)
+  document.querySelectorAll('[data-review-form]').forEach(function (f) {
+    f.addEventListener('submit', function (e) { e.preventDefault(); f.reset(); say('Thank you! (demo: the review was not saved)'); });
   });
 
   // Newsletter (nothing is sent)
