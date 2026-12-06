@@ -1,7 +1,22 @@
 // KOMA demo site – student project. No data is sent anywhere.
 (function () {
   var ROOT = document.body.getAttribute('data-root') || '';
+  var PAGES = document.body.getAttribute('data-pages') || '';
   var CATALOG = window.KOMA_CATALOG || [];
+  var FR = document.documentElement.lang === 'fr';
+  var TXT = FR ? {
+    added: 'Ajouté au panier – ', demo: ' (démo)', fits: 'Compatible : ', none: 'Pas encore d’insert pour ce jeu. ', notify: 'Être prévenu',
+    type: 'Tapez le nom de votre jeu, par exemple « Wingspan ».', noneLong: 'Pas encore d’insert pour ce jeu. Laissez votre e-mail ci-dessous et nous vous préviendrons.',
+    inserts: function (n) { return n + ' insert' + (n > 1 ? 's' : ''); }, reviews: function (n) { return n + ' avis exemple' + (n > 1 ? 's' : ''); },
+    play: 'Relancer', pause: 'Mettre en pause', reviewThanks: 'Merci ! (démo : l’avis n’a pas été enregistré)', consent: 'Cochez la case pour accepter de recevoir des e-mails.',
+    newsThanks: 'Merci ! (démo : aucun e-mail enregistré)', copied: 'Lien de parrainage copié (démo)', accepted: 'Mesure d’audience acceptée (démo)', essential: 'Cookies essentiels uniquement (démo)'
+  } : {
+    added: 'Added to cart – ', demo: ' (demo)', fits: 'Fits ', none: 'No insert for this game yet. ', notify: 'Get notified',
+    type: 'Type the name of your game, for example “Wingspan”.', noneLong: 'No insert for this game yet. Leave your email below and we will tell you when it is ready.',
+    inserts: function (n) { return n + ' insert' + (n === 1 ? '' : 's'); }, reviews: function (n) { return n + ' sample review' + (n === 1 ? '' : 's'); },
+    play: 'Play animation', pause: 'Pause animation', reviewThanks: 'Thank you! (demo: the review was not saved)', consent: 'Please tick the box to agree to receive emails.',
+    newsThanks: 'Thank you! (demo: no email was saved)', copied: 'Referral link copied (demo)', accepted: 'Analytics accepted (demo)', essential: 'Only essential cookies (demo)'
+  };
 
   function store(key, value) {
     try {
@@ -17,7 +32,7 @@
     if (!q) return [];
     var scored = [];
     CATALOG.forEach(function (g) {
-      var names = [g.name].concat(g.aliases).map(norm);
+      var names = [g.name, g.name_fr].concat(g.aliases).map(norm);
       var best = 0;
       names.forEach(function (n) {
         if (n === q) best = Math.max(best, 3);
@@ -29,7 +44,8 @@
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.map(function (x) { return x.g; });
   }
-  function url(g) { return ROOT + 'inserts/' + g.slug + '.html'; }
+  function url(g) { return PAGES + 'inserts/' + g.slug + '.html'; }
+  function price(n) { return FR ? n + ' €' : '€' + n; }
 
   // Toast
   var toast = document.querySelector('.toast');
@@ -52,7 +68,7 @@
       count += 1;
       store('koma-cart', String(count));
       renderCart();
-      say('Added to cart – ' + btn.getAttribute('data-add-to-cart') + ' (demo)');
+      say(TXT.added + btn.getAttribute('data-add-to-cart') + TXT.demo);
     });
   });
 
@@ -70,15 +86,15 @@
       list.innerHTML = '';
       if (!input.value.trim()) { close(); return; }
       if (!res.length) {
-        list.innerHTML = '<li class="suggest-none">No insert for this game yet. <a href="' + ROOT + 'index.html#newsletter-section">Get notified</a></li>';
+        list.innerHTML = '<li class="suggest-none">' + TXT.none + '<a href="' + PAGES + 'index.html#newsletter-section">' + TXT.notify + '</a></li>';
       } else {
         res.forEach(function (g, i) {
           var li = document.createElement('li');
           li.setAttribute('role', 'option');
           li.id = 'opt-' + g.slug;
-          li.innerHTML = '<a href="' + url(g) + '"><img src="' + ROOT + 'assets/img/' + g.slug + '.svg" alt="" width="64" height="58"><span><b></b><small></small></span><em>€' + g.price + '</em></a>';
-          li.querySelector('b').textContent = g.name;
-          li.querySelector('small').textContent = 'Fits ' + g.fits;
+          li.innerHTML = '<a href="' + url(g) + '"><img src="' + ROOT + 'assets/img/' + g.slug + '.svg" alt="" width="64" height="58"><span><b></b><small></small></span><em>' + price(g.price) + '</em></a>';
+          li.querySelector('b').textContent = FR ? g.name_fr : g.name;
+          li.querySelector('small').textContent = TXT.fits + (FR ? g.fits_fr : g.fits);
           list.appendChild(li);
         });
       }
@@ -105,10 +121,10 @@
       var opts = list.querySelectorAll('[role=option] a');
       if (active >= 0 && opts[active]) { window.location.href = opts[active].getAttribute('href'); return; }
       var res = match(input.value);
-      if (!input.value.trim()) { msg.textContent = 'Type the name of your game, for example “Wingspan”.'; input.focus(); return; }
+      if (!input.value.trim()) { msg.textContent = TXT.type; input.focus(); return; }
       if (res.length) { window.location.href = url(res[0]); return; }
       close();
-      msg.textContent = 'No insert for this game yet. Leave your email below and we will tell you when it is ready.';
+      msg.textContent = TXT.noneLong;
     });
   }
 
@@ -124,7 +140,7 @@
         var ok = (tier === 'all' || c.getAttribute('data-tier') === tier) && (!q || norm(c.getAttribute('data-name')).indexOf(q) !== -1);
         c.hidden = !ok; if (ok) shown++;
       });
-      document.getElementById('shop-count').textContent = shown + ' insert' + (shown === 1 ? '' : 's');
+      document.getElementById('shop-count').textContent = TXT.inserts(shown);
       document.getElementById('shop-empty').hidden = shown > 0;
     }
     search.addEventListener('input', apply);
@@ -147,7 +163,7 @@
         var ok = v === 'all' || r.getAttribute('data-game') === v;
         r.hidden = !ok; if (ok) n++;
       });
-      document.getElementById('review-count').textContent = n + ' sample review' + (n === 1 ? '' : 's');
+      document.getElementById('review-count').textContent = TXT.reviews(n);
     });
   }
 
@@ -197,13 +213,13 @@
       var svg = document.getElementById(b.getAttribute('data-anim'));
       var paused = svg.classList.toggle('paused');
       b.setAttribute('aria-pressed', String(paused));
-      b.textContent = paused ? 'Play animation' : 'Pause animation';
+      b.textContent = paused ? TXT.play : TXT.pause;
     });
   });
 
   // Review form (nothing is saved)
   document.querySelectorAll('[data-review-form]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); f.reset(); say('Thank you! (demo: the review was not saved)'); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); f.reset(); say(TXT.reviewThanks); });
   });
 
   // Newsletter (nothing is sent)
@@ -212,9 +228,9 @@
     news.addEventListener('submit', function (e) {
       e.preventDefault();
       var consent = news.querySelector('input[type=checkbox]');
-      if (!consent.checked) { say('Please tick the box to agree to receive emails.'); consent.focus(); return; }
+      if (!consent.checked) { say(TXT.consent); consent.focus(); return; }
       news.reset();
-      say('Thank you! (demo: no email was saved)');
+      say(TXT.newsThanks);
     });
   }
 
@@ -224,7 +240,7 @@
     ref.addEventListener('click', function () {
       var text = ref.getAttribute('data-copy');
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
-      say('Referral link copied (demo)');
+      say(TXT.copied);
     });
   }
 
@@ -235,7 +251,7 @@
     b.addEventListener('click', function () {
       store('koma-consent', b.getAttribute('data-consent'));
       cookie.hidden = true;
-      say(b.getAttribute('data-consent') === 'accept' ? 'Analytics accepted (demo)' : 'Only essential cookies (demo)');
+      say(b.getAttribute('data-consent') === 'accept' ? TXT.accepted : TXT.essential);
     });
   });
 })();

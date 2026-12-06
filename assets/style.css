@@ -230,3 +230,10 @@ details p { margin-top: 0; }
 .ba { margin: 0; display: grid; gap: 12px; justify-items: center; }
 .ba svg { width: 100%; max-width: 440px; height: auto; }
 .gift-cards { display: grid; gap: 16px; }
+
+/* ---------- v3: language switch ---------- */
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+.header-right .cart { margin-left: 0; }
+.lang { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 2px solid #3A453E; border-radius: 99px; color: #D6D2C6; text-decoration: none; font-weight: 700; font-size: .9rem; }
+.lang:hover, .lang:focus-visible { border-color: var(--accent-light); color: var(--light); }
+.lang-on { color: var(--accent-light); }

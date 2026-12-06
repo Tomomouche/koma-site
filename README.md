@@ -5,6 +5,10 @@ Justine Descauchereux, Benjamin Chauzet, Daniela Zingaliuc, Tomomi Launois, Ondi
 
 KOMA is a fictional brand of wooden board-game inserts, laser-cut in France. This static site shows the **Conversion** and **Retention** parts of our strategy.
 
+## Languages
+
+English is the default (site root). The French version is in `/fr/` with the same pages. Every page has an **FR | EN** switch that opens the same page in the other language, and `hreflang` tags tell search engines which version is which (one site per language, never mixed).
+
 ## Pages
 
 - `index.html` – homepage: value proposition, “Find my insert” search with live results, trust bar, best sellers, animated before / after (#AvantAprèsKOMA), how it works, reviews, gift ideas, referral (“Give €5, get €5”), newsletter with explicit consent.
